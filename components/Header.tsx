@@ -32,7 +32,7 @@ export default async function Header() {
               Products
             </Link>
             <div className="invisible absolute inset-x-0 top-full z-50 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-              <div className="mx-auto grid max-w-6xl gap-10 bg-[#06182f] px-8 py-8 md:grid-cols-3">
+              <div className="mx-auto grid max-w-6xl gap-8 bg-[#06182f] px-8 py-8 md:grid-cols-2 lg:grid-cols-4">
                 {tree.length === 0 && (
                   <Link href="/products" className="font-heading text-white">
                     All products

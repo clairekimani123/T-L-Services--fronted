@@ -91,3 +91,15 @@ export const services: Service[] = [
     ],
   },
 ]
+
+// Leadership team. Fill in full names and roles; leave `role` out to hide that line.
+// Photos are not used: each person gets a circle with their initials.
+export type TeamMember = {name: string; role?: string; email?: string}
+
+export const team: TeamMember[] = [
+  {name: 'Mabula', email: 'mabula@tlservices.co.tz'},
+  {name: 'Petro', email: 'petro@tlservices.co.tz'},
+]
+
+export const companyHistory =
+  'Established in 2021, T&L Technical Services Ltd has quickly grown into a trusted name in Tanzania’s engineering sector. Our modern multipurpose warehouse and workshop in Mwanza serve as the backbone of our operations.'
