@@ -13,29 +13,31 @@ export default function ContactForm({defaultSubject = ''}: {defaultSubject?: str
   const v = state.values ?? {}
   const err = state.errors ?? {}
 
-  if (state.ok) {
-    return (
-      <div role="status" className="rounded-lg border border-green-300 bg-green-50 p-6 text-green-900">
-        <p className="font-semibold">{state.message}</p>
-      </div>
-    )
-  }
+  // if (state.ok) {
+  //   return (
+  //     <div role="status" className="rounded-lg border border-green-300 bg-green-50 p-6 text-green-900">
+  //       <p className="font-semibold">{state.message}</p>
+  //     </div>
+  //   )
+  // }
 
   return (
     <form action={action} className="space-y-4" noValidate>
       {state.message && (
-        <p role="alert" className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">
-          {state.message}
-        </p>
-      )}
+  <p
+    role={state.ok ? 'status' : 'alert'}
+    className={
+      state.ok
+        ? 'rounded border border-green-300 bg-green-50 p-3 text-sm font-medium text-green-900'
+        : 'rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800'
+    }
+  >
+    {state.message}
+  </p>
+)}
 
       {/* Honeypot: hidden from people, bots fill it */}
-      <div aria-hidden className="absolute -left-2499.75 h-0 w-0 overflow-hidden">
-        <label>
-          Website
-          <input type="text" name="website" tabIndex={-1} autoComplete="off" />
-        </label>
-      </div>
+     <input type="text" name="hp_check" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>

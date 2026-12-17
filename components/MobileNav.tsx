@@ -1,21 +1,25 @@
-'use client' // needs useState, so this one runs in the browser
+'use client'
 
 import Link from 'next/link'
 import {useState} from 'react'
 
-type Props = {links: {href: string; label: string}[]}
+type Family = {_id: string; name: string; slug: string; children?: {_id: string; name: string; slug: string}[]}
+type Props = {families: Family[]; serviceLinks: {href: string; label: string}[]}
 
-export default function MobileNav({links}: Props) {
+const row = 'block border-b border-slate-200 py-3 font-heading text-base uppercase text-brand-navy'
+
+export default function MobileNav({families, serviceLinks}: Props) {
   const [open, setOpen] = useState(false)
+  const close = () => setOpen(false)
 
   return (
-    <div className="md:hidden">
+    <div className="flex items-center lg:hidden">
       <button
         type="button"
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls="mobile-menu"
-        className="rounded border border-white/40 px-3 py-1.5 text-sm font-medium"
+        className="rounded border border-white px-3 py-1.5 font-heading text-sm uppercase text-white"
       >
         {open ? 'Close' : 'Menu'}
       </button>
@@ -24,27 +28,58 @@ export default function MobileNav({links}: Props) {
         <nav
           id="mobile-menu"
           aria-label="Mobile"
-          className="absolute left-0 right-0 top-full bg-brand-navy px-4 pb-4 shadow-lg"
+          className="absolute inset-x-0 top-full max-h-[80vh] overflow-y-auto border-t border-slate-200 bg-white px-4 pb-6 shadow-lg"
         >
-          <ul className="flex flex-col">
-            {links.map((l) => (
-              <li key={l.href}>
-                <Link
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="block border-b border-white/10 py-3 text-base"
-                >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Link
-            href="/contact"
-            onClick={() => setOpen(false)}
-            className="mt-4 block rounded bg-accent-dark px-4 py-3 text-center font-semibold text-white"
-          >
-            Request a Quote
+          <Link href="/" onClick={close} className={row}>
+            Home
+          </Link>
+          <Link href="/about" onClick={close} className={row}>
+            About Us
+          </Link>
+
+          <details className="border-b border-slate-200">
+            <summary className="cursor-pointer py-3 font-heading text-base uppercase text-brand-navy">Products</summary>
+            <div className="pb-3 pl-3">
+              <Link href="/products" onClick={close} className="block py-2 text-sm font-medium text-brand-blue">
+                All products
+              </Link>
+              {families.map((f) => (
+                <details key={f._id} className="py-1">
+                  <summary className="cursor-pointer py-2 text-sm font-semibold text-brand-navy">{f.name}</summary>
+                  <ul className="pl-3">
+                    <li>
+                      <Link href={`/products/${f.slug}`} onClick={close} className="block py-1.5 text-sm text-brand-blue">
+                        All {f.name}
+                      </Link>
+                    </li>
+                    {f.children?.map((c) => (
+                      <li key={c._id}>
+                        <Link href={`/products/${c.slug}`} onClick={close} className="block py-1.5 text-sm text-slate-700">
+                          {c.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ))}
+            </div>
+          </details>
+
+          <details className="border-b border-slate-200">
+            <summary className="cursor-pointer py-3 font-heading text-base uppercase text-brand-navy">Services</summary>
+            <ul className="pb-3 pl-3">
+              {serviceLinks.map((s) => (
+                <li key={s.href}>
+                  <Link href={s.href} onClick={close} className="block py-2 text-sm text-slate-700">
+                    {s.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </details>
+
+          <Link href="/contact" onClick={close} className={row}>
+            Contact
           </Link>
         </nav>
       )}

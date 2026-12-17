@@ -1,150 +1,134 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import {getTopCategories} from '@/lib/queries'
+import CategoryTiles from '@/components/CategoryTiles'
+import HeroSlider from '@/components/HeroSlider'
+import StatCounters from '@/components/StatCounters'
+import {getHomeData} from '@/lib/home'
+import {additionalServices, familyCards, slides, whyChoose} from '@/lib/home-content'
 
-// Content taken from the T&L company profile.
-const services = [
-  {
-    title: 'Mechanical Engineering Maintenance',
-    text: 'Maintenance of mining and industrial pumps, industrial boilers and diesel engines.',
-    href: '/services',
-  },
-  {
-    title: 'Industrial Chemicals Supply',
-    text: 'Reagents for milling, leaching, flotation, pH control, cyanide detoxification and gold room use.',
-    href: '/products',
-  },
-  {
-    title: 'Genuine Parts Supply',
-    text: 'Service parts and power transmission components: belts, pulleys, bearings and hydraulic seals.',
-    href: '/products',
-  },
-]
+function Check({className = ''}: {className?: string}) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className={`h-4 w-4 shrink-0 fill-current ${className}`}>
+      <path d="M7.7 14.6 3.4 10.3l1.4-1.4 2.9 2.9 7.5-7.5 1.4 1.4z" />
+    </svg>
+  )
+}
 
-const values = [
-  {title: 'Integrity', text: 'Transparency and honesty in all our dealings.'},
-  {title: 'Quality', text: 'Reliable, durable products and services on every project.'},
-  {title: 'Innovation', text: 'New technologies and methods to meet changing industry needs.'},
-]
+const bar = <div className="mt-2 h-0.5 w-10 bg-accent" />
 
 export default async function HomePage() {
-  const categories = await getTopCategories()
+  const {families, productCount, categoryCount} = await getHomeData()
+  const hasTiles = families.some((f) => f.children.length > 0)
 
   return (
     <>
-      {/* Hero: background image + navy overlay (put the file at public/images/hero.jpg) */}
-      <section className="relative isolate overflow-hidden bg-brand-navy text-white">
-        <Image
-          src="/images/hero.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="-z-10 object-cover"
-        />
-        <div className="absolute inset-0 -z-10 bg-brand-navy/80" />
-        <div className="mx-auto max-w-6xl px-4 py-24 md:py-32">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-accent">
-            T&amp;L Technical Services Ltd · Mwanza, Tanzania
-          </p>
-          <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-5xl">
-            Your trusted partner in engineering and industrial solutions
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg text-white/85">
-            Maintenance, industrial chemicals and genuine parts for the mining, industrial and
-            heavy machinery sectors.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link
-              href="/products"
-              className="rounded bg-accent-dark px-6 py-3 font-semibold text-white hover:brightness-110"
-            >
-              Explore Products
-            </Link>
-            <Link
-              href="/contact"
-              className="rounded border border-white/60 px-6 py-3 font-semibold hover:bg-white/10"
-            >
-              Request a Quote
-            </Link>
-          </div>
-        </div>
-      </section>
+      <HeroSlider slides={slides} />
 
-      {/* Services */}
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="text-3xl font-bold text-brand-navy">What we do</h2>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {services.map((s) => (
-            <Link
-              key={s.title}
-              href={s.href}
-              className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm transition hover:border-brand-blue hover:shadow-md"
-            >
-              <div className="mb-3 h-1 w-10 bg-accent" />
-              <h3 className="text-xl font-semibold text-brand-navy">{s.title}</h3>
-              <p className="mt-2 text-slate-600">{s.text}</p>
-              <span className="mt-4 inline-block font-medium text-brand-blue">Learn more →</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* About preview */}
-      <section className="bg-white">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 md:grid-cols-2">
+      {/* Intro band */}
+      <section className="bg-accent-dark text-white">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-10 md:flex-row md:items-center">
           <div>
-            <h2 className="text-3xl font-bold text-brand-navy">About T&amp;L</h2>
-            <p className="mt-4 text-slate-700">
-              Incorporated in 2021, T&amp;L Technical Services Ltd delivers engineering solutions
-              in Tanzania from a multipurpose warehouse and workshop in Mwanza. Our team includes
-              mechanical applications engineers, chemical specialists and field service engineers.
+            <h2 className="text-3xl md:text-4xl">We bring comprehensive solutions to the mining industry.</h2>
+            <p className="mt-2 max-w-3xl text-white/90">
+              From mechanical maintenance and industrial chemicals to genuine parts and plant optimization,
+              we deliver across mining, industrial and heavy machinery operations.
             </p>
-            <Link href="/about" className="mt-6 inline-block font-semibold text-brand-blue">
-              Read more →
-            </Link>
           </div>
-          <div className="grid gap-5 sm:grid-cols-3 md:grid-cols-1">
-            {values.map((v) => (
-              <div key={v.title} className="border-l-4 border-accent pl-4">
-                <h3 className="font-semibold text-brand-navy">{v.title}</h3>
-                <p className="text-sm text-slate-600">{v.text}</p>
-              </div>
-            ))}
-          </div>
+          <Link href="/products" className="shrink-0 rounded bg-white px-7 py-3 font-semibold text-brand-navy hover:bg-slate-100">
+            Our Products
+          </Link>
         </div>
       </section>
 
-      {/* Product categories from Sanity */}
-      {categories.length > 0 && (
-        <section className="mx-auto max-w-6xl px-4 py-16">
-          <h2 className="text-3xl font-bold text-brand-navy">Product categories</h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {categories.map((c) => (
-              <Link
-                key={c._id}
-                href={`/products/${c.slug}`}
-                className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm transition hover:border-brand-blue hover:shadow-md"
-              >
-                <h3 className="text-xl font-semibold text-brand-navy">{c.name}</h3>
-                {c.summary && <p className="mt-2 text-slate-600">{c.summary}</p>}
-              </Link>
+      {/* Family cards + additional services */}
+      <section className="mx-auto grid max-w-6xl gap-8 px-4 py-16 lg:grid-cols-[repeat(3,1fr)_320px]">
+        {familyCards.map((c) => (
+          <article key={c.title}>
+            <div className="relative aspect-4/3 overflow-hidden rounded">
+              <Image src={c.image} alt="" fill sizes="(min-width:1024px) 22vw, 100vw" className="object-cover" />
+            </div>
+            <h3 className="mt-4 text-2xl uppercase text-brand-navy">{c.title}</h3>
+            <p className="mt-2 text-slate-600">{c.text}</p>
+            <Link href={c.href} className="mt-3 inline-block font-medium text-accent-dark hover:underline">
+              Learn More →
+            </Link>
+          </article>
+        ))}
+
+        <aside className="self-start">
+          <h2 className="text-2xl uppercase text-brand-navy">Additional Services</h2>
+          <ul className="mt-4 space-y-2.5 rounded bg-slate-100 p-5 text-sm text-slate-700">
+            {additionalServices.map((s) => (
+              <li key={s} className="flex gap-3">
+                <Check className="mt-0.5 text-accent" />
+                {s}
+              </li>
             ))}
+          </ul>
+          <Link href="/services" className="mt-4 inline-block rounded bg-accent-dark px-6 py-3 font-semibold text-white hover:brightness-110">
+            View All Services
+          </Link>
+        </aside>
+      </section>
+
+      {/* Product categories with filter tabs */}
+      {hasTiles && (
+        <section className="bg-surface">
+          <div className="mx-auto max-w-6xl px-4 py-16">
+            <h2 className="text-center text-3xl uppercase text-brand-navy">Product Categories</h2>
+            <div className="mx-auto mb-8 h-0.5 w-10 bg-accent" />
+            <CategoryTiles families={families} />
           </div>
         </section>
       )}
 
-      {/* CTA */}
-      <section className="bg-brand-blue text-white">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-12 md:flex-row md:items-center">
-          <h2 className="text-2xl font-bold">Need a part, a chemical or a technician?</h2>
-          <Link
-            href="/contact"
-            className="rounded bg-accent-dark px-6 py-3 font-semibold text-white hover:brightness-110"
-          >
-            Talk to our team
-          </Link>
+      {/* Counters (live numbers from Sanity) */}
+      <StatCounters
+        tagline="Engineering and industrial solutions for mining and industry in Tanzania"
+        stats={[
+          {label: 'Products', value: productCount},
+          {label: 'Product Categories', value: categoryCount},
+          {label: 'Established', value: '2021'},
+        ]}
+      />
+
+      {/* Why choose + Who we are */}
+      <section className="mx-auto grid max-w-6xl gap-12 px-4 py-16 lg:grid-cols-[2fr_1fr]">
+        <div>
+          <h2 className="text-3xl uppercase text-brand-navy">Why Choose T&amp;L?</h2>
+          {bar}
+          <div className="mt-8 grid gap-8 sm:grid-cols-2">
+            {whyChoose.map((w) => (
+              <div key={w.title}>
+                <div className="flex items-center gap-4">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent-dark text-white">
+                    <Check className="h-6 w-6" />
+                  </span>
+                  <h3 className="text-xl uppercase text-brand-navy">{w.title}</h3>
+                </div>
+                <p className="mt-3 text-slate-600">{w.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
+
+        <aside className="self-start rounded bg-slate-100 p-6">
+          <h2 className="text-2xl uppercase text-brand-navy">Who We Are?</h2>
+          {bar}
+          <div className="relative mt-4 aspect-4/3 overflow-hidden rounded">
+            <Image src="/images/about.jpg" alt="" fill sizes="(min-width:1024px) 25vw, 100vw" className="object-cover" />
+          </div>
+          <p className="mt-4 text-sm text-slate-700">
+            T&amp;L Technical Services Ltd is a Mwanza-based provider of engineering and industrial solutions,
+            committed to quality, safety and innovation.
+          </p>
+          <a
+            href="/downloads/tl-catalog.pdf"
+            className="mt-4 inline-block rounded bg-brand-navy px-5 py-3 text-sm font-semibold text-white hover:bg-brand-blue"
+          >
+            Download our Catalog (PDF)
+          </a>
+        </aside>
       </section>
     </>
   )

@@ -17,9 +17,10 @@ const clean = (v: FormDataEntryValue | null, max: number) =>
 
 export async function sendInquiry(_prev: FormState, formData: FormData): Promise<FormState> {
   // Honeypot: real people never fill this hidden field. Bots do.
-  if (String(formData.get('website') ?? '').trim() !== '') {
-    return {ok: true, message: 'Thank you. We will get back to you shortly.'}
-  }
+ if (String(formData.get('hp_check') ?? '').trim() !== '') {
+  console.warn('Contact form: honeypot triggered, value:', String(formData.get('hp_check')).slice(0, 40))
+  return {ok: true, message: 'Thank you. We will get back to you shortly.'}
+}
 
   const name = clean(formData.get('name'), 100)
   const company = clean(formData.get('company'), 120)

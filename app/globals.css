@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
-/* T&L Services design tokens: verify every text/background pair
-   with the WebAIM contrast checker before launch. */
+/* T&L design tokens. Verify every text/background pair with the WebAIM
+   contrast checker before launch. */
 @theme {
   --color-brand-navy: #0b2545;
   --color-brand-blue: #1d4ed8;
@@ -10,10 +10,23 @@
   --color-surface: #f8fafc;
   --color-ink: #0f172a;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-fjalla), "Arial Narrow", ui-sans-serif, sans-serif;
 }
 
 body {
   background: var(--color-surface);
   color: var(--color-ink);
+}
+
+/* Naima-style condensed headings. Fjalla One has one weight, so no faux bold. */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-synthesis: none;
+  letter-spacing: 0.01em;
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

@@ -5,8 +5,8 @@ import type {ProductCardData} from '@/lib/catalog'
 export default function ProductCard({p}: {p: ProductCardData}) {
   const href = `/products/${p.categorySlug}/${p.slug}`
   return (
-    <article className="flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
-      <Link href={href} className="relative block aspect-4/3 bg-slate-100">
+    <article className="flex flex-col rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+      <Link href={href} className="relative block aspect-4/3 overflow-hidden rounded-lg bg-slate-100">
         {p.image ? (
           <Image
             src={p.image.url}
@@ -21,7 +21,7 @@ export default function ProductCard({p}: {p: ProductCardData}) {
           </span>
         )}
       </Link>
-      <div className="flex flex-1 flex-col p-4">
+      <div className="flex flex-1 flex-col px-2 pb-2 pt-4">
         <h3 className="font-semibold text-brand-navy">
           <Link href={href} className="hover:text-brand-blue">
             {p.name}

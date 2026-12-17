@@ -1,5 +1,5 @@
 // Page content from the T&L company profile. Edit text here.
-// (Later this can move into Sanity so the client edits it without a developer.)
+// REPLACES the earlier lib/content.ts (adds an image to each service).
 
 export const about = {
   intro: [
@@ -20,6 +20,7 @@ export const about = {
 export type Service = {
   slug: string
   title: string
+  image: string
   summary: string
   points: string[]
 }
@@ -28,6 +29,7 @@ export const services: Service[] = [
   {
     slug: 'mechanical-maintenance',
     title: 'Mechanical Engineering Maintenance',
+    image: '/images/services/mechanical-maintenance.jpg',
     summary:
       'Expert maintenance for mining and industrial pumps, industrial boilers and diesel engines. We handle complex mechanical issues so your operations run smoothly and efficiently.',
     points: [
@@ -41,6 +43,7 @@ export const services: Service[] = [
   {
     slug: 'industrial-chemicals',
     title: 'Industrial Chemicals Supply',
+    image: '/images/services/industrial-chemicals.jpg',
     summary:
       'A wide range of reagents for the mining and metallurgical industries, specializing in copper and gold. We also support the steel, refractory and electroplating industries.',
     points: [
@@ -58,6 +61,7 @@ export const services: Service[] = [
   {
     slug: 'genuine-parts',
     title: 'Genuine Parts Supply',
+    image: '/images/services/genuine-parts.jpg',
     summary:
       'Service parts and power transmission components sourced directly from manufacturers, for authenticity and reliability.',
     points: ['Belts and pulleys', 'Rolling bearings', 'Hydraulic seals'],
@@ -65,6 +69,7 @@ export const services: Service[] = [
   {
     slug: 'plant-design',
     title: 'Plant Design and Installation',
+    image: '/images/services/plant-design.jpg',
     summary:
       'Design and optimization of medium and small-scale processing plants for gold and copper, covering leaching and flotation through to solvent extraction and electrowinning.',
     points: [
@@ -76,6 +81,7 @@ export const services: Service[] = [
   {
     slug: 'plant-optimization',
     title: 'Operational Data and Plant Optimization',
+    image: '/images/services/plant-optimization.jpg',
     summary:
       'We track key performance indicators, equipment efficiency and production flows to help mines reduce downtime, improve recovery and extend asset life.',
     points: [
