@@ -47,6 +47,12 @@ export const familyCards = [
     href: '/products/equipment-parts',
     text: 'Pumps, crusher parts, conveyor belts, valves and genuine spare parts for mining and heavy machinery.',
   },
+  {
+    title: 'Mining Machinery',
+    image: '/images/card-machinery.jpg',
+    href: '/products/mining-machinery',
+    text: 'Crushers, screens, magnetic separators, mills, motors and supporting equipment for mineral processing.',
+  },
 ]
 
 // T&L services merged with the Naima list, duplicates removed.

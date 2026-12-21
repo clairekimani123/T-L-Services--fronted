@@ -24,3 +24,13 @@ export async function searchProducts(q: string, page: number): Promise<{items: P
     {q, m: `${q}*`, from, to: from + PAGE_SIZE},
   )
 }
+
+export async function getRelatedProducts(categorySlug: string, excludeSlug: string): Promise<ProductCardData[]> {
+  'use cache'
+  cacheLife('minutes')
+  cacheTag('products')
+  return client.fetch(
+    `*[_type == "product" && category->slug.current == $c && slug.current != $x] | order(name asc)[0...4]{${CARD}}`,
+    {c: categorySlug, x: excludeSlug},
+  )
+}

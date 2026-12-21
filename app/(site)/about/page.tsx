@@ -7,8 +7,8 @@ import {whyChoose} from '@/lib/home-content'
 
 export const metadata: Metadata = {
   title: 'About Us',
-  description:
-    'T&L Technical Services Ltd delivers engineering and industrial solutions in Tanzania from Mwanza.',
+  description: 'T&L Technical Services Ltd is a Mwanza-based provider of engineering and industrial solutions.',
+  alternates: {canonical: '/about'}, 
 }
 
 const initials = (name: string) =>

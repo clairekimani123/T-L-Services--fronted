@@ -7,8 +7,8 @@ import {additionalServices} from '@/lib/home-content'
 
 export const metadata: Metadata = {
   title: 'Our Services',
-  description:
-    'Mechanical engineering maintenance, industrial chemicals, genuine parts, plant design and plant optimization for mining and industry.',
+  description: 'Mechanical maintenance, plant design and optimization, industrial chemicals and genuine parts from T&L in Mwanza.',
+  alternates: {canonical: '/services'},
 }
 
 function Check() {

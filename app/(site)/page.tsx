@@ -4,7 +4,16 @@ import CategoryTiles from '@/components/CategoryTiles'
 import HeroSlider from '@/components/HeroSlider'
 import StatCounters from '@/components/StatCounters'
 import {getHomeData} from '@/lib/home'
+import {getSiteSettings} from '@/lib/queries'
+import {SITE_URL} from '@/lib/seo'
 import {additionalServices, familyCards, slides, whyChoose} from '@/lib/home-content'
+import type {Metadata} from 'next'
+
+export const metadata: Metadata = {
+  title: 'T&L Technical Services Ltd',
+  description: 'Comprehensive engineering and industrial solutions for the mining industry in Tanzania.',
+   alternates: {canonical: '/'},
+}
 
 function Check({className = ''}: {className?: string}) {
   return (
@@ -19,14 +28,31 @@ const bar = <div className="mt-2 h-0.5 w-10 bg-accent" />
 export default async function HomePage() {
   const {families, productCount, categoryCount} = await getHomeData()
   const hasTiles = families.some((f) => f.children.length > 0)
+  const s = await getSiteSettings()
+  const orgData = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'T&L Technical Services Ltd',
+    url: SITE_URL,
+    logo: `${SITE_URL}/logo.png`,
+    email: s?.email,
+    telephone: s?.salesPhone,
+    address: s?.address
+      ? {'@type': 'PostalAddress', streetAddress: s.address.replace(/\n/g, ', '), addressCountry: 'TZ'}
+      : undefined,
+  }
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{__html: JSON.stringify(orgData).replace(/</g, '\\u003c')}}
+      />
       <HeroSlider slides={slides} />
 
       {/* Intro band */}
       <section className="bg-accent-dark text-white">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-10 md:flex-row md:items-center">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-10 md:flex-row md:items-center">
           <div>
             <h2 className="text-3xl md:text-4xl">We bring comprehensive solutions to the mining industry.</h2>
             <p className="mt-2 max-w-3xl text-white/90">
@@ -41,7 +67,8 @@ export default async function HomePage() {
       </section>
 
       {/* Family cards + additional services */}
-      <section className="mx-auto grid max-w-6xl gap-8 px-4 py-16 lg:grid-cols-[repeat(3,1fr)_320px]">
+      <section className="mx-auto grid max-w-7xl gap-10 px-4 py-16 lg:grid-cols-[1fr_320px]">
+        <div className="grid gap-8 sm:grid-cols-2">
         {familyCards.map((c) => (
           <article key={c.title}>
             <div className="relative aspect-4/3 overflow-hidden rounded">
@@ -54,6 +81,7 @@ export default async function HomePage() {
             </Link>
           </article>
         ))}
+        </div>
 
         <aside className="self-start">
           <h2 className="text-2xl uppercase text-brand-navy">Additional Services</h2>
@@ -74,7 +102,7 @@ export default async function HomePage() {
       {/* Product categories with filter tabs */}
       {hasTiles && (
         <section className="bg-surface">
-          <div className="mx-auto max-w-6xl px-4 py-16">
+          <div className="mx-auto max-w-7xl px-4 py-16">
             <h2 className="text-center text-3xl uppercase text-brand-navy">Product Categories</h2>
             <div className="mx-auto mb-8 h-0.5 w-10 bg-accent" />
             <CategoryTiles families={families} />
@@ -93,7 +121,7 @@ export default async function HomePage() {
       />
 
       {/* Why choose + Who we are */}
-      <section className="mx-auto grid max-w-6xl gap-12 px-4 py-16 lg:grid-cols-[2fr_1fr]">
+      <section className="mx-auto grid max-w-7xl gap-12 px-4 py-16 lg:grid-cols-[2fr_1fr]">
         <div>
           <h2 className="text-3xl uppercase text-brand-navy">Why Choose T&amp;L?</h2>
           {bar}

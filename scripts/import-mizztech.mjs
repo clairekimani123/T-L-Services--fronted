@@ -42,10 +42,10 @@ const MAP = [
   ['submersible-pump', 'submersible-pumps'],
   ['fire-pump', 'other-pumps'], ['other-pump', 'other-pumps'],
   ['crusher-wearing-parts', 'crusher-spare-parts'], ['pump-wearing-parts', 'pump-wearing-parts'],
-  ['valve', 'valves'], ['crusher', 'crushers'], ['cyclone', 'cyclones'], ['screening', 'screening'],
+  ['crusher', 'crushers'], ['cyclone', 'cyclones'], ['screening', 'screening'],
   ['skid-mounted-diesel-units', 'skid-mounted-diesel-units'], ['pontoon-barge-system', 'pontoon-barge-systems'],
   ['electric-motors', 'electric-motors'], ['mining-electrical-equipment', 'mining-electrical-equipment'],
-  ['mining-excavator-parts', 'excavator-parts'], ['pump', 'other-pumps'],
+  ['mining-excavator-parts', 'excavator-parts'], ['valve', 'valves'], ['pump', 'other-pumps'],
 ]
 
 const decode = (t) =>

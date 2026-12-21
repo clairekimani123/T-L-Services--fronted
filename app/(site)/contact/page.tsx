@@ -1,7 +1,7 @@
 import {Suspense} from 'react'
 import type {Metadata} from 'next'
 import ContactForm from '@/components/ContactForm'
-import PageHeader from '@/components/PageHeader'
+import PageBanner from '@/components/PageBanner'
 import PageLoading from '@/components/PageLoading'
 import {services} from '@/lib/content'
 import {telHref, whatsappHref} from '@/lib/format'
@@ -9,8 +9,9 @@ import {getProductName} from '@/lib/lookup'
 import {getSiteSettings} from '@/lib/queries'
 
 export const metadata: Metadata = {
-  title: 'Contact',
-  description: 'Request a quote or ask us a question. T&L Technical Services Ltd, Mwanza, Tanzania.',
+  title: 'Contact Us',
+  description: 'Contact T&L Technical Services Ltd in Mwanza, Tanzania for enquiries and quotations.',
+  alternates: {canonical: '/contact'},
 }
 
 type Props = {searchParams: Promise<{[key: string]: string | string[] | undefined}>}
@@ -18,13 +19,16 @@ type Props = {searchParams: Promise<{[key: string]: string | string[] | undefine
 export default function ContactPage({searchParams}: Props) {
   return (
     <>
-      <PageHeader title="Contact Us" subtitle="Request a quote or ask us a question. We will reply shortly." />
+      <PageBanner title="Contact Us" crumbs={[{label: 'Home', href: '/'}, {label: 'Contact Us'}]} />
       <Suspense fallback={<PageLoading />}>
         <ContactBody searchParams={searchParams} />
       </Suspense>
     </>
   )
 }
+
+const card = 'rounded-xl border border-slate-200 bg-white p-6 shadow-sm'
+const h = 'text-xl uppercase text-brand-navy'
 
 async function ContactBody({searchParams}: Props) {
   const sp = await searchParams
@@ -44,58 +48,61 @@ async function ContactBody({searchParams}: Props) {
   const phones = [s?.salesPhone, s?.adminPhone].filter(Boolean) as string[]
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-[1fr_340px]">
-      <ContactForm defaultSubject={subject} />
+    <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 lg:grid-cols-[1fr_380px]">
+      <section className={card}>
+        <h2 className={h}>Send us a message</h2>
+        <div className="mb-6 mt-2 h-0.5 w-10 bg-accent" />
+        <ContactForm defaultSubject={subject} />
+      </section>
 
-      <aside className="space-y-6 text-slate-700">
-        <div>
-          <h2 className="font-semibold text-brand-navy">Visit us</h2>
+      <aside className="space-y-6">
+        <div className={card}>
+          <h2 className={h}>Visit us</h2>
+          <div className="mb-3 mt-2 h-0.5 w-10 bg-accent" />
           {s?.address ? (
             <>
-              <p className="mt-1 whitespace-pre-line">{s.address}</p>
+              <p className="whitespace-pre-line text-slate-700">{s.address}</p>
               <a
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address)}`}
-                className="mt-1 inline-block font-medium text-brand-blue hover:underline"
+                className="mt-2 inline-block font-medium text-accent-dark hover:underline"
               >
                 View on map
               </a>
             </>
           ) : (
-            <p className="mt-1">Mwanza, Tanzania</p>
+            <p className="text-slate-700">Mwanza, Tanzania</p>
           )}
         </div>
 
-        {phones.length > 0 && (
-          <div>
-            <h2 className="font-semibold text-brand-navy">Call or WhatsApp</h2>
-            <ul className="mt-1 space-y-1">
-              {phones.map((p) => (
-                <li key={p} className="flex gap-3">
-                  <a href={telHref(p)} className="hover:text-brand-blue">
-                    {p}
-                  </a>
-                  <a href={whatsappHref(p)} className="font-medium text-brand-blue hover:underline">
-                    WhatsApp
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {s?.email && (
-          <div>
-            <h2 className="font-semibold text-brand-navy">Email</h2>
-            <a href={`mailto:${s.email}`} className="mt-1 inline-block hover:text-brand-blue">
-              {s.email}
-            </a>
-          </div>
-        )}
+        <div className={card}>
+          <h2 className={h}>Get in touch</h2>
+          <div className="mb-3 mt-2 h-0.5 w-10 bg-accent" />
+          <ul className="space-y-2 text-slate-700">
+            {phones.map((p) => (
+              <li key={p} className="flex flex-wrap gap-x-3">
+                <a href={telHref(p)} className="hover:text-accent-dark">
+                  {p}
+                </a>
+                <a href={whatsappHref(p)} className="font-medium text-accent-dark hover:underline">
+                  WhatsApp
+                </a>
+              </li>
+            ))}
+            {s?.email && (
+              <li>
+                <a href={`mailto:${s.email}`} className="hover:text-accent-dark">
+                  {s.email}
+                </a>
+              </li>
+            )}
+          </ul>
+        </div>
 
         {s?.hours && (
-          <div>
-            <h2 className="font-semibold text-brand-navy">Hours</h2>
-            <p className="mt-1 whitespace-pre-line">{s.hours}</p>
+          <div className={card}>
+            <h2 className={h}>Business hours</h2>
+            <div className="mb-3 mt-2 h-0.5 w-10 bg-accent" />
+            <p className="whitespace-pre-line text-slate-700">{s.hours}</p>
           </div>
         )}
       </aside>

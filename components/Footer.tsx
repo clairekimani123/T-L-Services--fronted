@@ -11,10 +11,10 @@ export default async function Footer() {
 
   return (
     <footer className="bg-brand-navy text-white/80">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-3">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-3">
         <div>
           <Link href="/" className="inline-block rounded bg-white px-2 py-1" aria-label="T&L Technical Services Ltd, home">
-            <Image src="/icon.png" alt="T&L Technical Services Ltd" width={458} height={170} className="h-12 w-auto" />
+            <Image src="/logo.png" alt="T&L Technical Services Ltd" width={458} height={170} className="h-12 w-auto" />
           </Link>
           <p className="mt-5 text-sm leading-relaxed">
             T&amp;L Technical Services Ltd delivers engineering and industrial solutions in Tanzania:
@@ -76,8 +76,18 @@ export default async function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10 py-4 text-center text-xs text-white/60">
-        © T&amp;L Technical Services Ltd. All rights reserved.
+      <div className="border-t border-white/10 py-4 text-xs text-white/60">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 sm:flex-row">
+          <p>© T&amp;L Technical Services Ltd. All rights reserved.</p>
+          <p className="flex gap-4">
+            <Link href="/privacy-policy" className="hover:text-accent">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-accent">
+              Terms of Use
+            </Link>
+          </p>
+        </div>
       </div>
     </footer>
   )

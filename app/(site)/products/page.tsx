@@ -7,8 +7,11 @@ import Pagination from '@/components/Pagination'
 import ProductCard from '@/components/ProductCard'
 import {PAGE_SIZE, searchProducts} from '@/lib/search'
 
-export const metadata: Metadata = {title: 'Our Products'}
-
+export const metadata: Metadata = {
+  title: 'Products',
+  description: 'Browse mining chemicals, water treatment products and industrial equipment from T&L in Mwanza.',
+  alternates: {canonical: '/products'},
+}
 type Props = {searchParams: Promise<{[key: string]: string | string[] | undefined}>}
 
 export default function ProductsPage({searchParams}: Props) {
@@ -31,7 +34,7 @@ async function ProductsBody({searchParams}: Props) {
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE))
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 md:grid-cols-[260px_1fr]">
+    <div className="mx-auto grid max-w-[88rem] gap-8 px-6 py-14 md:grid-cols-[250px_1fr]">
       <CategorySidebar />
 
       <section>
@@ -66,7 +69,7 @@ async function ProductsBody({searchParams}: Props) {
         {items.length === 0 ? (
           <p className="mt-10 text-center text-slate-600">No products found. Try a different search.</p>
         ) : (
-          <div className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {items.map((p) => (
               <ProductCard key={p._id} p={p} />
             ))}

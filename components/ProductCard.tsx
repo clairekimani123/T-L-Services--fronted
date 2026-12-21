@@ -1,28 +1,40 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import type {ProductCardData} from '@/lib/catalog'
 
-export default function ProductCard({p}: {p: ProductCardData}) {
+type Card = {
+  _id: string
+  name: string
+  slug: string
+  summary?: string
+  categorySlug: string
+  image?: {url: string; alt?: string} | null
+  imageUrl?: string | null
+  imageAlt?: string | null
+}
+
+// Works with both image shapes returned by the queries.
+export default function ProductCard({p}: {p: Card}) {
   const href = `/products/${p.categorySlug}/${p.slug}`
+  const img = p.image ?? (p.imageUrl ? {url: p.imageUrl, alt: p.imageAlt ?? undefined} : null)
+
   return (
     <article className="flex flex-col rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
-      <Link href={href} className="relative block aspect-4/3 overflow-hidden rounded-lg bg-slate-100">
-        {p.image ? (
+      {/* Every card image sits in the same white square */}
+      <Link href={href} className="relative block aspect-square overflow-hidden rounded-lg border border-slate-100 bg-white">
+        {img ? (
           <Image
-            src={p.image.url}
-            alt={p.image.alt ?? p.name}
+            src={img.url}
+            alt={img.alt ?? p.name}
             fill
-            sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw"
-            className="object-contain p-2"
+            sizes="(min-width:1280px) 20vw, (min-width:640px) 33vw, 100vw"
+            className="object-contain"
           />
         ) : (
-          <span className="absolute inset-0 flex items-center justify-center text-sm text-slate-400">
-            No image
-          </span>
+          <span className="absolute inset-0 flex items-center justify-center text-sm text-slate-400">No image</span>
         )}
       </Link>
       <div className="flex flex-1 flex-col px-2 pb-2 pt-4">
-        <h3 className="font-semibold text-brand-navy">
+        <h3 className="text-lg leading-snug text-brand-navy">
           <Link href={href} className="hover:text-brand-blue">
             {p.name}
           </Link>
