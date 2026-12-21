@@ -12,7 +12,7 @@ export default async function Header() {
   const serviceLinks = services.map((s) => ({href: `/services#${s.slug}`, label: s.title}))
 
   return (
-    <header className="sticky top-0 z-40 border-b-4 border-accent bg-brand-navy shadow-md">
+    <header className="sticky top-0 z-40 border-b-4 border-accent bg-[#173a63] shadow-md">
       <div className="mx-auto flex h-20 max-w-6xl items-stretch justify-between px-4">
         <Link href="/" className="flex items-center" aria-label="T&L Technical Services Ltd, home">
           <Image src="/logo.png" alt="T&L Technical Services Ltd" width={458} height={170} priority className="h-14 w-auto rounded bg-white p-1.5" />
