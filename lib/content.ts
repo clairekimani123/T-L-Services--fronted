@@ -97,7 +97,7 @@ export const services: Service[] = [
 export type TeamMember = {name: string; role?: string; email?: string}
 
 export const team: TeamMember[] = [
-  {name: 'Mabula', email: 'mabula@tlservices.co.tz'},
+  {name: 'Mabula Charles', email: 'mabula@tlservices.co.tz'},
   {name: 'Petro', email: 'petro@tlservices.co.tz'},
 ]
 

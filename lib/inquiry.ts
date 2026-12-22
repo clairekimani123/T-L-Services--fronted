@@ -52,8 +52,8 @@ export async function sendInquiry(_prev: FormState, formData: FormData): Promise
 
   const resend = new Resend(apiKey)
   const {error} = await resend.emails.send({
-    from,
-    to,
+    from: 'T&L Website <website@tandlservice.com>',
+    to: ['tlservicestz@gmail.com', 'info@tlservices.co.tz'],
     replyTo: email,
     subject: `Website enquiry: ${subject || 'General'} (${name})`,
     text: [
