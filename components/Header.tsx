@@ -15,7 +15,7 @@ export default async function Header() {
     <header className="sticky top-0 z-40 border-b-4 border-accent bg-[#173a63] shadow-md">
       <div className="mx-auto flex h-20 max-w-6xl items-stretch justify-between px-4">
         <Link href="/" className="flex items-center" aria-label="T&L Technical Services Ltd, home">
-          <Image src="/logo.png" alt="T&L Technical Services Ltd" width={458} height={170} priority className="h-15 w-auto" />
+          <Image src="/logo.png" alt="T&L Technical Services Ltd" width={458} height={170} priority className="h-14 w-auto" />
         </Link>
 
         <nav aria-label="Main" className="hidden items-stretch gap-8 lg:flex">
