@@ -58,10 +58,11 @@ export async function getAllProducts(): Promise<ProductCardData[]> {
 export async function getCategoryTree(): Promise<CategoryNode[]> {
   'use cache'
   cacheLife('minutes')
-  cacheTag('categories')
+  cacheTag('categories', 'products')
   return client.fetch(`*[_type == "category" && !defined(parent)] | order(order asc){
     _id, name, "slug": slug.current,
-    "children": *[_type == "category" && parent._ref == ^._id] | order(order asc){
+    "children": *[_type == "category" && parent._ref == ^._id
+      && count(*[_type == "product" && category._ref == ^._id]) > 0] | order(order asc){
       _id, name, "slug": slug.current
     }
   }`)
